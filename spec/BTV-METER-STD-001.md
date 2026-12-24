@@ -33,7 +33,8 @@ The bridge to `btv-data@v0.1.0` (`metric_kind`, `okr_ref` of `btv.data.metric.v1
 - `metric_name` matches `^[a-z][a-z0-9_]{0,63}$`.
 - Opaque references (`tenant_ref`, `policy_id`, `decision_id`, `idempotency_key`) match `^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$`.
 - `okr_ref` matches `^[a-z][a-z0-9_.:/-]{0,95}$`, the same pattern as `btv.data.metric.v1`.
-- Timestamps are RFC 3339 UTC and end in `Z`, with up to six fractional digits.
+- Timestamps are RFC 3339 UTC and end in `Z`, with up to six fractional digits. They must be real calendar instants: impossible dates such as `2026-02-30T00:00:00Z` are rejected, and validators also accept the explicit offset `+00:00` as UTC.
+- `metadata` keys match `^[a-z][a-z0-9_]{0,63}$` (at most 64 characters). Values are a `string` of at most 256 characters, an `integer` or a `boolean`. The length limit applies to strings only.
 - `float` is forbidden everywhere. `bool` is never accepted where `integer` is required.
 - Canonical JSON uses recursively sorted keys, Unicode NFC, compact separators and UTF-8.
 - Every closed vocabulary below is mirrored by the JSON Schemas. A change to one is a change to the others in the same pull request.
@@ -45,7 +46,7 @@ All quantities are integers.
 | Field | Type | Constraint |
 | --- | --- | --- |
 | `quantity` | integer | `>= 0` |
-| `cost_micros` | integer | `>= 0`; 1,000,000 micros equal one currency unit |
+| `cost_micros` | integer | required in `btv.meter.usage.v1`, `>= 0`; use `0` when the event has no direct monetary cost; 1,000,000 micros equal one currency unit |
 | `latency_ms` | integer | optional, `>= 0` |
 | `unit` | enum | see M1.1 |
 
@@ -139,6 +140,6 @@ A `btv.meter.decision.v1` envelope carries only:
 - `action`, `budget_exceeded`, `sla_breached` and the optional `hitl_signal`;
 - `evaluated_at` in UTC;
 - `ledger_target`: `source_pillar="host"`, `actor_kind="system"`, `subsystem="btv-meter"`;
-- `metadata`: at most 31 scalar keys, no `float`, and never the key `subsystem`, so the `btv-ledger` limit of 32 keys holds after injection.
+- `metadata`: at most 31 scalar keys (string up to 256 characters, integer or boolean), no `float`, and never the key `subsystem`, so the `btv-ledger` limit of 32 keys holds after injection.
 
 An envelope never contains names, e-mail addresses, document numbers or free text.

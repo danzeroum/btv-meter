@@ -24,33 +24,92 @@
     "ledger_target"
   ],
   "properties": {
-    "schema_version": {"const": "btv.meter.decision.v1"},
-    "decision_id": {"$ref": "#/$defs/opaque_ref"},
-    "policy_id": {"$ref": "#/$defs/opaque_ref"},
-    "policy_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "tenant_ref": {"$ref": "#/$defs/opaque_ref"},
-    "metric_name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
-    "current_usage": {"type": "integer", "minimum": 0},
-    "requested_units": {"type": "integer", "minimum": 0},
-    "projected_usage": {"type": "integer", "minimum": 0},
-    "hard_limit": {"type": "integer", "minimum": 1},
-    "remaining_units": {"type": "integer", "minimum": 0},
-    "action": {"enum": ["allow", "warn", "throttle", "block"]},
-    "budget_exceeded": {"type": "boolean"},
-    "sla_breached": {"type": "boolean"},
-    "hitl_signal": {"enum": ["policy_exception", "emergency_pause"]},
-    "evaluated_at": {"$ref": "#/$defs/utc_timestamp"},
+    "schema_version": {
+      "const": "btv.meter.decision.v1"
+    },
+    "decision_id": {
+      "$ref": "#/$defs/opaque_ref"
+    },
+    "policy_id": {
+      "$ref": "#/$defs/opaque_ref"
+    },
+    "policy_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tenant_ref": {
+      "$ref": "#/$defs/opaque_ref"
+    },
+    "metric_name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,63}$"
+    },
+    "current_usage": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "requested_units": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "projected_usage": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "hard_limit": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "remaining_units": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "action": {
+      "enum": [
+        "allow",
+        "warn",
+        "throttle",
+        "block"
+      ]
+    },
+    "budget_exceeded": {
+      "type": "boolean"
+    },
+    "sla_breached": {
+      "type": "boolean"
+    },
+    "hitl_signal": {
+      "enum": [
+        "policy_exception",
+        "emergency_pause"
+      ]
+    },
+    "evaluated_at": {
+      "$ref": "#/$defs/utc_timestamp"
+    },
     "ledger_target": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_pillar", "actor_kind", "subsystem"],
+      "required": [
+        "source_pillar",
+        "actor_kind",
+        "subsystem"
+      ],
       "properties": {
-        "source_pillar": {"const": "host"},
-        "actor_kind": {"const": "system"},
-        "subsystem": {"const": "btv-meter"}
+        "source_pillar": {
+          "const": "host"
+        },
+        "actor_kind": {
+          "const": "system"
+        },
+        "subsystem": {
+          "const": "btv-meter"
+        }
       }
     },
-    "metadata": {"$ref": "#/$defs/metadata"}
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    }
   },
   "$defs": {
     "opaque_ref": {
@@ -66,11 +125,24 @@
       "maxProperties": 31,
       "propertyNames": {
         "pattern": "^[a-z][a-z0-9_]{0,63}$",
-        "not": {"const": "subsystem"}
+        "maxLength": 64,
+        "not": {
+          "const": "subsystem"
+        }
       },
       "additionalProperties": {
-        "type": ["string", "integer", "boolean"],
-        "maxLength": 128
+        "oneOf": [
+          {
+            "type": "string",
+            "maxLength": 256
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
       }
     }
   }

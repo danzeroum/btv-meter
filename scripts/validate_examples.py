@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import collections
+import datetime as dt
 import json
 import re
 import sys
@@ -53,8 +54,32 @@ def walk(node, path="$"):
             yield from walk(value, f"{path}/{index}")
 
 
+TS_RE = re.compile(
+    r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,6}))?(Z|\+00:00)$"
+)
+TS_FIELDS = ("occurred_at", "evaluated_at")
+
+
+def valid_utc_timestamp(value) -> bool:
+    if not isinstance(value, str):
+        return False
+    match = TS_RE.match(value)
+    if not match:
+        return False
+    year, month, day, hour, minute, second = (int(match.group(i)) for i in range(1, 7))
+    try:
+        dt.datetime(year, month, day, hour, minute, second, tzinfo=dt.timezone.utc)
+    except ValueError:
+        return False
+    return True
+
+
 def semantic(kind: str, doc) -> list[str]:
     errors: list[str] = []
+    if kind in ("usage", "decision"):
+        for field in TS_FIELDS:
+            if field in doc and not valid_utc_timestamp(doc[field]):
+                errors.append(f"{field} must be a real RFC 3339 UTC calendar timestamp")
     if kind == "policy":
         names = [rule["metric_name"] for rule in doc["rules"]]
         if len(names) != len(set(names)):
@@ -126,6 +151,17 @@ def parity(schemas: dict) -> list[str]:
             errors.append(f"{name} metadata maxProperties must be 31")
         if meta["propertyNames"]["not"]["const"] != "subsystem":
             errors.append(f"{name} metadata must forbid the key subsystem")
+    if "cost_micros" not in schemas["usage"]["required"]:
+        errors.append("usage cost_micros must be required")
+    for name in ("usage", "decision"):
+        extra = schemas[name]["$defs"]["metadata"]["additionalProperties"]
+        branches = extra.get("oneOf", [])
+        if sorted(b.get("type") for b in branches) != ["boolean", "integer", "string"]:
+            errors.append(f"{name} metadata values must be oneOf string, integer, boolean")
+        if "maxLength" in extra or any("maxLength" in b for b in branches if b.get("type") != "string"):
+            errors.append(f"{name} metadata maxLength must be scoped to string")
+        if not any(b.get("maxLength") == 256 for b in branches if b.get("type") == "string"):
+            errors.append(f"{name} metadata string maxLength must be 256")
     target = decision["ledger_target"]["properties"]
     constants = (target["source_pillar"]["const"], target["actor_kind"]["const"], target["subsystem"]["const"])
     if constants != ("host", "system", "btv-meter"):
