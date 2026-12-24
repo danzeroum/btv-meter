@@ -1,0 +1,9 @@
+{
+  "schema_version": "btv.meter.usage.v1",
+  "tenant_ref": "tenant.alpha",
+  "metric_name": "outbound_messages",
+  "unit": "outbound_messages",
+  "quantity": 1,
+  "idempotency_key": "evt.0002",
+  "occurred_at": "2026-12-24T12:01:10.250000Z"
+}

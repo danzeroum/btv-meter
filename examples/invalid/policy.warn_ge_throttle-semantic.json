@@ -1,0 +1,15 @@
+{
+  "schema_version": "btv.meter.policy.v1",
+  "policy_id": "policy.mini",
+  "rules": [
+    {
+      "metric_name": "outbound_messages",
+      "unit": "outbound_messages",
+      "metric_kind": "effectiveness",
+      "window_kind": "hour",
+      "warn_threshold": 80,
+      "throttle_threshold": 80,
+      "hard_limit": 100
+    }
+  ]
+}

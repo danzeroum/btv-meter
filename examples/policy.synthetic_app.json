@@ -1,0 +1,38 @@
+{
+  "schema_version": "btv.meter.policy.v1",
+  "policy_id": "policy.synthetic_app",
+  "rules": [
+    {
+      "metric_name": "tokens_in",
+      "unit": "tokens_in",
+      "metric_kind": "efficiency",
+      "okr_ref": "okr.synthetic.cost_per_answer",
+      "window_kind": "day",
+      "warn_threshold": 800000,
+      "throttle_threshold": 900000,
+      "hard_limit": 1000000,
+      "max_cost_micros": 5000000,
+      "sla_max_latency_ms": 2000
+    },
+    {
+      "metric_name": "outbound_messages",
+      "unit": "outbound_messages",
+      "metric_kind": "effectiveness",
+      "okr_ref": "okr.synthetic.reply_rate",
+      "window_kind": "hour",
+      "warn_threshold": 50,
+      "throttle_threshold": 80,
+      "hard_limit": 100
+    },
+    {
+      "metric_name": "cost_micros",
+      "unit": "cost_micros",
+      "metric_kind": "efficiency",
+      "window_kind": "month",
+      "warn_threshold": 8000000,
+      "throttle_threshold": 9000000,
+      "hard_limit": 10000000,
+      "max_cost_micros": 10000000
+    }
+  ]
+}

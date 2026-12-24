@@ -1,0 +1,11 @@
+{
+  "schema_version": "btv.meter.usage.v1",
+  "tenant_ref": "tenant.alpha",
+  "metric_name": "tokens_in",
+  "unit": "tokens_in",
+  "quantity": 1200,
+  "idempotency_key": "evt.0001",
+  "occurred_at": "2026-12-24T12:00:03Z",
+  "cost_micros": 1800,
+  "latency_ms": 850
+}

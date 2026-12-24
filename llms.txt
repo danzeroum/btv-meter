@@ -1,0 +1,26 @@
+# btv-meter
+
+> Build to Value (BTV) pillar 10. Integer-exact usage metering, idempotent accounting, quota and budget guardrails, deterministic UTC rollups and Zero-PII decision envelopes. Pure Python, synthetic content only. Not a payment, billing or financial certification.
+
+## Standard
+
+- [spec/BTV-METER-STD-001.md](spec/BTV-METER-STD-001.md): normative rules M1-M6 (Draft 0.1.0).
+- [spec/HOST-OPERATIONS-CHECKLIST.md](spec/HOST-OPERATIONS-CHECKLIST.md): host-side duties.
+
+## Guides
+
+- [README.md](README.md): overview and the "What btv-meter is NOT" section.
+- [docs/integration-playbook.md](docs/integration-playbook.md): split ephemeral counters from app_hot rollups and wire retries, btv-hitl and btv-ledger.
+- [AGENTS.md](AGENTS.md): rules for agents.
+
+## Contracts
+
+- btv.meter.policy.v1
+- btv.meter.usage.v1
+- btv.meter.decision.v1
+
+## Boundaries
+
+- Interoperates with btv-data (btv.data.metric.v1), btv-hitl (btv.hitl.override.v1) and btv-ledger through JSON only.
+- Never imports code from another pillar.
+- Never stores counters, never uses float and never stores personal data.

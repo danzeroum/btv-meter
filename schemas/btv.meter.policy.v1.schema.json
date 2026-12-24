@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://btv-meter.example/schemas/btv.meter.policy.v1.schema.json",
+  "title": "btv.meter.policy.v1",
+  "description": "Quota, budget and SLA rules keyed by metric_name (BTV-METER-STD-001 M1, M3, M4, M5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "policy_id", "rules"],
+  "properties": {
+    "schema_version": {"const": "btv.meter.policy.v1"},
+    "policy_id": {"$ref": "#/$defs/opaque_ref"},
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/rule"}
+    }
+  },
+  "$defs": {
+    "opaque_ref": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$"
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metric_name",
+        "unit",
+        "metric_kind",
+        "window_kind",
+        "warn_threshold",
+        "throttle_threshold",
+        "hard_limit"
+      ],
+      "properties": {
+        "metric_name": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+        "unit": {
+          "enum": [
+            "tokens_in",
+            "tokens_out",
+            "llm_turns",
+            "outbound_messages",
+            "api_calls",
+            "storage_bytes",
+            "cost_micros",
+            "custom_units"
+          ]
+        },
+        "metric_kind": {"enum": ["efficiency", "effectiveness"]},
+        "okr_ref": {"type": "string", "pattern": "^[a-z][a-z0-9_.:/-]{0,95}$"},
+        "window_kind": {"enum": ["minute", "hour", "day", "month"]},
+        "warn_threshold": {"type": "integer", "minimum": 1},
+        "throttle_threshold": {"type": "integer", "minimum": 1},
+        "hard_limit": {"type": "integer", "minimum": 1},
+        "max_cost_micros": {"type": "integer", "minimum": 1},
+        "sla_max_latency_ms": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}
