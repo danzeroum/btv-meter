@@ -4,9 +4,9 @@
   "metric_name": "cost_micros",
   "unit": "cost_micros",
   "quantity": 2500000,
+  "cost_micros": 2500000,
   "idempotency_key": "evt.0003",
   "occurred_at": "2026-12-24T12:02:00Z",
-  "cost_micros": 2500000,
   "metadata": {
     "source": "batch_job",
     "attempt": 1

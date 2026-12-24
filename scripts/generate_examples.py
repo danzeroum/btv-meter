@@ -68,10 +68,17 @@ def usage(**over):
         "metric_name": "outbound_messages",
         "unit": "outbound_messages",
         "quantity": 1,
+        "cost_micros": 0,
         "idempotency_key": "evt.0002",
         "occurred_at": "2026-12-24T12:01:10.250000Z",
     }
     doc.update(over)
+    return doc
+
+
+def without(doc, key):
+    doc = dict(doc)
+    del doc[key]
     return doc
 
 
@@ -169,6 +176,9 @@ def main() -> int:
         "usage.metadata_32_keys.json": usage(metadata={f"k{i:02d}": i for i in range(1, 33)}),
         "usage.naive_timestamp.json": usage(occurred_at="2026-12-24T12:00:00"),
         "usage.quantity_bool.json": usage(quantity=True),
+        "usage.missing_cost_micros.json": without(usage(), "cost_micros"),
+        "usage.metadata_long_string.json": usage(metadata={"note": "x" * 257}),
+        "usage.impossible_date-semantic.json": usage(occurred_at="2026-02-30T00:00:00Z"),
         "decision.projected_mismatch-semantic.json": decision(5, 10, 5, "allow", projected_usage=16),
         "decision.extra_property.json": decision(6, 10, 5, "allow", surprise=1),
     }
@@ -180,10 +190,14 @@ def main() -> int:
         raw_replace(dump(mini_policy()), '"hard_limit": 100', '"hard_limit": 100.0'),
     )
     write(
+        INVALID / "usage.metadata_float.json",
+        raw_replace(dump(usage(metadata={"ratio": 1})), '"ratio": 1', '"ratio": 1.5'),
+    )
+    write(
         INVALID / "usage.float_cost_micros.json",
         raw_replace(dump(usage(cost_micros=1500)), '"cost_micros": 1500', '"cost_micros": 1.5'),
     )
-    print(f"wrote {len(valid)} valid and {len(invalid) + 2} invalid examples")
+    print(f"wrote {len(valid)} valid and {len(invalid) + 3} invalid examples")
     return 0
 
 

@@ -23,6 +23,9 @@ Design record for `BTV-METER-STD-001` (Draft `0.1.0`). All content is synthetic.
 | D8 | `hitl_signal` is `emergency_pause` when the SLA is breached, otherwise `policy_exception` for a `block`. The signal is a hint; `btv-meter` never opens a human review. |
 | D9 | `policy_hash` is the SHA-256 of the canonical policy, so a decision can be tied to the exact policy that produced it. |
 | D10 | Decision envelopes carry no free text, no names and no cost counters, only opaque references and integer unit counters. |
+| D11 | `cost_micros` is required in `btv.meter.usage.v1` (integer `>= 0`). Use `0` when an event has no direct monetary cost, so rollups never guess a missing cost. |
+| D12 | `metadata` values are one of `string` (`maxLength` 256), `integer` or `boolean`, expressed with `oneOf` so `maxLength` applies to strings only. Keys match the name pattern, have at most 64 characters, are at most 31 and never equal `subsystem`. |
+| D13 | Timestamps are parsed as real UTC calendar instants by `scripts/validate_examples.py` and by the reference package. Impossible dates such as `2026-02-30T00:00:00Z` or `2026-04-31T00:00:00Z` are rejected; UTC is explicit as `Z` or `+00:00`. |
 
 ## Open questions
 

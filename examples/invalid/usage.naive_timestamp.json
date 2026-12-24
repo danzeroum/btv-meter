@@ -4,6 +4,7 @@
   "metric_name": "outbound_messages",
   "unit": "outbound_messages",
   "quantity": 1,
+  "cost_micros": 0,
   "idempotency_key": "evt.0002",
   "occurred_at": "2026-12-24T12:00:00"
 }
