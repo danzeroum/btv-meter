@@ -1,0 +1,26 @@
+{
+  "schema_version": "btv.meter.decision.v1",
+  "decision_id": "decision.0003",
+  "policy_id": "policy.synthetic_app",
+  "policy_hash": "007a02f037c75a9321bb4a41eb20afd4674f37916a345994b9daecd52060c3b0",
+  "tenant_ref": "tenant.alpha",
+  "metric_name": "outbound_messages",
+  "current_usage": 80,
+  "requested_units": 5,
+  "projected_usage": 85,
+  "hard_limit": 100,
+  "remaining_units": 20,
+  "action": "throttle",
+  "budget_exceeded": false,
+  "sla_breached": false,
+  "evaluated_at": "2026-12-24T12:00:00Z",
+  "ledger_target": {
+    "source_pillar": "host",
+    "actor_kind": "system",
+    "subsystem": "btv-meter"
+  },
+  "metadata": {
+    "window_kind": "hour",
+    "rule_count": 3
+  }
+}
